@@ -1,4 +1,7 @@
-# SmartModel
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/readme/header-dark.png">
+  <img src="brand/readme/header-light.png" alt="SmartModel: Matching each prompt to the right model, so easy work costs less.">
+</picture>
 
 OpenRouter-style model routing, built into Claude Code.
 
@@ -120,3 +123,7 @@ All screenshots are real output of `smartmodel.js`, rendered into a terminal-sty
 ## License
 
 MIT
+
+---
+
+<p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>a Chae Kim build</sub></a></p>
