@@ -7,7 +7,17 @@ OpenRouter-style model routing, built into Claude Code.
 
 SmartModel is a small hook for Claude Code. Before Claude acts on your prompt, it scores how much effort the task needs (0 to 100), recommends the cheapest model that should handle it, and either routes the work there or asks you first. It is one dependency-free Node script plus a slash command.
 
-<!-- TODO: picker screenshot (docs/picker.png) -->
+## Install
+
+Requires `node` and `jq`.
+
+```bash
+git clone https://github.com/chaekim96/smartmodel.git
+cd smartmodel
+./install.sh
+```
+
+The installer copies the script to `~/.claude/smartmodel/` and the slash command to `~/.claude/commands/`, backs up `~/.claude/settings.json`, and adds the two hook entries using the `node` found on your PATH. It is safe to run twice: it replaces its own entries and leaves your other hooks alone. Restart Claude Code, then run `/smartmodel status`.
 
 ## How it works
 
@@ -63,18 +73,6 @@ Each pick is also marked `stayed` when you kept the model you were already on. A
 
 Pick recording has been confirmed in real Claude Code sessions.
 
-## Install
-
-Requires `node` and `jq`.
-
-```bash
-git clone https://github.com/chaekim96/smartmodel.git
-cd smartmodel
-./install.sh
-```
-
-The installer copies the script to `~/.claude/smartmodel/` and the slash command to `~/.claude/commands/`, backs up `~/.claude/settings.json`, and adds the two hook entries using the `node` found on your PATH. It is safe to run twice: it replaces its own entries and leaves your other hooks alone. Restart Claude Code, then run `/smartmodel status`.
-
 ## Uninstall
 
 ```bash
@@ -92,23 +90,23 @@ All screenshots are real output of `smartmodel.js`, rendered into a terminal-sty
 
 **`classify`: scoring example prompts across all four tiers**
 
-![classify](docs/classify.png)
+![Terminal output of classify on five example prompts: a typo fix and a git push score as Haiku, a dark mode toggle as Sonnet, a flaky test as Opus and a from-scratch architecture as Fable, each with the signals that moved its score.](docs/classify.png)
 
 **`hook`, confident case: a medium task is routed automatically in smart mode (score 30 is 10 points from the nearest cutoff)**
 
-![hook auto-route](docs/hook-auto.png)
+![Terminal output of the hook on "add a dark mode toggle to the settings page": score 30, Sonnet recommended, and the text it injects telling Claude to route automatically to a Sonnet subagent.](docs/hook-auto.png)
 
 **`hook`, borderline case: score 48 is 3 points above the Opus cutoff, so smart mode tells Claude to ask with a picker**
 
-![hook ask](docs/hook-ask.png)
+![Terminal output of the hook on a prompt that scores 48, just above the Opus cutoff, with the text it injects telling Claude to ask which model to use.](docs/hook-ask.png)
 
 **`status`**
 
-![status](docs/status.png)
+![Terminal output of status: SmartModel on, smart mode, heuristic classifier, thresholds 20, 45 and 85, margin 10, no decisions or picks logged yet.](docs/status.png)
 
 **`calibrate`, run on a synthetic sample log (sample data, not real picks)**
 
-![calibrate](docs/calibrate.png)
+![Terminal output of calibrate on a sample log of 14 picks: a recommended versus picked table, 4 stays set aside, and a suggestion to move the Opus threshold from 45 to 40.](docs/calibrate.png)
 
 ## Trade-offs
 
